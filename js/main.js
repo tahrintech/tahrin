@@ -1,6 +1,23 @@
 (function ($) {
     "use strict";
 
+    // Restrict direct image download actions
+    $(document).on('dragstart', 'img', function (event) {
+        event.preventDefault();
+    });
+
+    $(document).on('contextmenu', 'img', function (event) {
+        event.preventDefault();
+    });
+
+    $(document).on('keydown', function (event) {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+            event.preventDefault();
+        }
+    });
+
+    $('img').attr('draggable', 'false');
+
     // Spinner
     var spinner = function () {
         setTimeout(function () {
@@ -10,6 +27,16 @@
         }, 1);
     };
     spinner();
+
+    // Floating contact actions
+    $('<div class="floating-contact-actions">' +
+        '<a class="floating-contact-button floating-whatsapp" href="https://wa.me/918982165249" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">' +
+            '<i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span>' +
+        '</a>' +
+        '<a class="floating-contact-button floating-quote" href="quote.html" aria-label="Request a free quote">' +
+            '<i class="fa fa-file-alt" aria-hidden="true"></i><span>Get a Quote</span>' +
+        '</a>' +
+    '</div>').appendTo('body');
     
     
     // Initiate the wowjs

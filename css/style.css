@@ -6,6 +6,19 @@
     --dark: #091E3E;
 }
 
+/* Restrict direct image dragging and selection */
+img {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
 
 /*** Spinner ***/
 .spinner {
@@ -470,6 +483,50 @@ h6,
     z-index: 99;
 }
 
+.floating-contact-actions {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transform: translateY(-50%);
+}
+
+.floating-contact-button {
+    display: flex;
+    min-height: 50px;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    border-radius: 999px;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(9, 30, 62, .25);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.floating-contact-button:hover,
+.floating-contact-button:focus {
+    color: #FFFFFF;
+    transform: translateX(-4px);
+    box-shadow: 0 6px 18px rgba(9, 30, 62, .32);
+}
+
+.floating-contact-button i {
+    font-size: 22px;
+}
+
+.floating-whatsapp {
+    background: #25D366;
+}
+
+.floating-quote {
+    background: var(--primary);
+}
+
 .bg-header {
     background: linear-gradient(rgba(9, 30, 62, .7), rgba(9, 30, 62, .7)), url(../img/carousel-3.jpg) center center no-repeat;
     background-size: cover;
@@ -486,5 +543,28 @@ h6,
 @media (min-width: 767.98px) {
     .footer-about {
         margin-bottom: -75px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .floating-contact-actions {
+        right: 12px;
+    }
+
+    .floating-contact-button {
+        width: 50px;
+        height: 50px;
+        min-height: 50px;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .floating-contact-button span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
     }
 }
