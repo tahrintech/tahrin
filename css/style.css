@@ -6,20 +6,6 @@
     --dark: #091E3E;
 }
 
-/* Restrict direct image dragging and selection */
-img {
-    -webkit-user-drag: none;
-    -khtml-user-drag: none;
-    -moz-user-drag: none;
-    -o-user-drag: none;
-    user-drag: none;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-}
-
-
 /*** Spinner ***/
 .spinner {
     width: 40px;
@@ -186,6 +172,17 @@ h6,
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 @media (min-width: 992px) {
     .navbar-dark {
         position: absolute;
@@ -227,7 +224,6 @@ h6,
     }
 }
 
-
 /*** Carousel ***/
 .carousel-caption {
     top: 0;
@@ -236,6 +232,15 @@ h6,
     bottom: 0;
     background: rgba(9, 30, 62, .7);
     z-index: 1;
+}
+
+#header-carousel .carousel-item {
+    min-height: 600px;
+}
+
+#header-carousel .carousel-item > img {
+    height: 600px;
+    object-fit: cover;
 }
 
 @media (max-width: 576px) {
@@ -247,6 +252,24 @@ h6,
     .carousel-caption h1 {
         font-size: 30px;
         font-weight: 600 !important;
+    }
+
+    #header-carousel .carousel-item {
+        min-height: 480px;
+    }
+
+    #header-carousel .carousel-item > img {
+        height: 480px;
+    }
+
+    #header-carousel .carousel-caption > div {
+        max-width: 100% !important;
+    }
+
+    #header-carousel .carousel-caption .btn {
+        display: block;
+        width: 100%;
+        margin: 0 0 .75rem !important;
     }
 }
 
@@ -359,45 +382,6 @@ h6,
 .service-item:hover a.btn {
     bottom: -24px;
     opacity: 1;
-}
-
-
-/*** Testimonial ***/
-.testimonial-carousel .owl-dots {
-    margin-top: 15px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-}
-
-.testimonial-carousel .owl-dot {
-    position: relative;
-    display: inline-block;
-    margin: 0 5px;
-    width: 15px;
-    height: 15px;
-    background: #DDDDDD;
-    border-radius: 2px;
-    transition: .5s;
-}
-
-.testimonial-carousel .owl-dot.active {
-    width: 30px;
-    background: var(--primary);
-}
-
-.testimonial-carousel .owl-item.center {
-    position: relative;
-    z-index: 1;
-}
-
-.testimonial-carousel .owl-item .testimonial-item {
-    transition: .5s;
-}
-
-.testimonial-carousel .owl-item.center .testimonial-item {
-    background: #FFFFFF !important;
-    box-shadow: 0 0 30px #DDDDDD;
 }
 
 
